@@ -4,8 +4,17 @@ externals:
   ElvUI_SplitActionBars/Libs/RepoocReforged-1.0:
     url: https://github.com/Repooc/RepoocReforged-1.0
 manual-changelog:
-    filename: CHANGELOG.md
+    filename: .release/CHANGELOG.md
     markup-type: markdown
 move-folders:
     ElvUI_SplitActionBars/ElvUI_SplitActionBars: ElvUI_SplitActionBars
 enable-toc-creation: yes
+
+ignore:
+  - .github
+  - .gitignore
+  - .gitmodules
+  - .vscode
+  - README.md
+  - CHANGELOG.md
+  - .release

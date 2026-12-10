@@ -1,12 +1,11 @@
 name: Push Commits to Discord Webhook
 on:
   push:
-    paths-ignore:
-      - '.github/**'
     branches:
       - "**"
-    tags:
-      - "!**"
+
+permissions:
+  contents: read
 jobs:
   Discord_Notification:
     runs-on: ubuntu-22.04
@@ -18,6 +17,12 @@ jobs:
     steps:
     - name: Checkout Repository
       uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    - name: Check changelog generator
+      run: python3 .github/scripts/test_changelog.py
+    - name: Generate development notes
+      run: python3 .github/scripts/changelog.py
     - name: Set enviroment
       shell: bash
       run: |
@@ -31,3 +36,12 @@ jobs:
         embed: '{"title": "**{{ commit.title }}**","description": "{{ commit.description }}\u200B","author": {"name": "{{ commit.author.username }}","icon_url": "https://github.com/{{ commit.author.username }}.png","url": "https://github.com/{{ commit.author.username }}"},"image": {"url": "https://repository-images.githubusercontent.com/482364703/3140862c-8faf-45cd-bd5f-7f62968dbd23"},"fields": [{"name": "AddOn","value": "[{{ github.context.payload.repository.name}}]({{ github.context.payload.repository.html_url }})","inline": true},{"name": "Branch","value": "${{ env.branch }}","inline": true},{"name": "SHA","value": "[${{ env.sha_short }}]({{ commit.url }})","inline": true},{"name": "Diff","value": "[Show Diff]({{ github.context.payload.compare }})","inline": true}]}'
     - name: Package and release
       uses: BigWigsMods/packager@master
+    - name: Save packages and changelog
+      uses: actions/upload-artifact@v4
+      with:
+        name: development-${{ github.sha }}
+        path: |
+          .release/*.zip
+          .release/CHANGELOG.md
+        include-hidden-files: true
+        if-no-files-found: error

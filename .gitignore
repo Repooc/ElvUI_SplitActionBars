@@ -60,3 +60,10 @@ $RECYCLE.BIN/
 
 # Built Visual Studio Code Extensions
 *.vsix
+
+# Generated release notes and packages
+.release/
+
+# Python script caches
+__pycache__/
+*.pyc
