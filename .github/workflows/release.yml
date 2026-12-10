@@ -14,7 +14,7 @@ jobs:
       CF_API_KEY: ${{ secrets.CF_API_KEY }}
       CF_URL: https://www.curseforge.com/wow/addons/elvui-split-actionbars
       WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
-      WAGO_URL: https://addons.wago.io/addons/elvui-splitactionbars
+      WAGO_URL: https://addons.wago.io/addons/split-actionbars-elvui-plugin
       DISCORD_NEWS_CHANNEL_ID: "1164433316976537620"
       RR_AUTHOR_SUPPORT_INFO_NAME: "general-info"
       RR_AUTHOR_SUPPORT_INFO_URL: "https://discord.com/channels/1162274244487561216/1171940634672767128"

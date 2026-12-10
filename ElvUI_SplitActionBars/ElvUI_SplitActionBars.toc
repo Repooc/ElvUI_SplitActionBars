@@ -1,8 +1,8 @@
-﻿## Interface: 120005, 50503, 38001, 20505, 11508
+﻿## Interface: 11509, 16001, 20506, 38002, 50504, 120107, 120200
 ## Title: |cff1784d1ElvUI|r |cff00FF98Split|r |cffA330C9ActionBars|r
 ## Author: Repooc
 ## Version: 2.1
-## Notes: An |cff1784d1ElvUI|r Plugin that allows you to split your actionbars.
+## Notes: Split |cff1784d1ElvUI|r player action bars with a custom gap before a selected button.
 ## RequiredDeps: ElvUI
 ## DefaultState: Enabled
 ## X-Curse-Project-ID: 547225

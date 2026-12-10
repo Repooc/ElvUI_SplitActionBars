@@ -1,6 +1,30 @@
-# ElvUI_SplitActionBars
+# Split ActionBars (ElvUI Plugin)
 
+Add a custom gap to your ElvUI action bars. Choose the button where the split begins and adjust the spacing to leave room for trackers, class resources, or other UI elements.
 
-This will allow you to split your ActionBars at a specific button. This is a good way to add some WeakAuras (or whatever) in between. This will help with ActionBar paging with some classes so it's not weird.
+Split ActionBars works with ElvUI's numbered player action bars and keeps ElvUI's paging and key bindings. Each bar has its own split settings, saved with your ElvUI profile.
 
-Credit goes out to dlecina on github for the idea and some logic.  Made this quick addon mainly for them but will share with others and keep it up to date with ElvUI changes to the actionbar and/or codebase if it is changed.
+## Features
+
+- Choose the button that starts the second section of each bar.
+- Adjust the gap independently of normal button spacing.
+- Use zero spacing for no gap or negative spacing to overlap buttons.
+- Split horizontal, vertical, and multi-row layouts using ElvUI's growth direction.
+- See a notice when your chosen split button is outside the bar's displayed button count.
+
+## Setup
+
+Requires ElvUI for your WoW client. Designed for Retail and Classic clients supported by ElvUI, including Wrath (Titan Reforged).
+
+1. Open ElvUI settings with `/ec` and go to **ActionBars > Player Bars**.
+2. Select a bar and find **Split ActionBars** under **Bar Settings**.
+3. Enable the split and choose **Split Before Button**.
+4. Adjust **Split Spacing** to set the gap before that button.
+
+Split Spacing replaces normal button spacing at the selected button. At the start of a row, the gap is vertical; elsewhere, it is horizontal. If you reduce the bar's button count below the split button, the setting is kept for when that button is displayed again.
+
+## Download and support
+
+[Wago AddOns](https://addons.wago.io/addons/split-actionbars-elvui-plugin) | [CurseForge](https://www.curseforge.com/wow/addons/elvui-split-actionbars) | [Discord](https://repoocreforged.dev/discord)
+
+Credit to dlecina for the original idea and some of the logic.
