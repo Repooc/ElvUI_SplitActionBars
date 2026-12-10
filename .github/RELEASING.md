@@ -35,3 +35,17 @@ After successful publishing, a separate job checks out current `main` and update
 The source update runs even if a later announcement fails. Updates are serialized and pushed without force as `chore(internal)` commits, which are excluded from release notes. Repository rules must permit the Actions bot to push to `main`. A rejected push fails visibly; published packages remain intact. After resolving the rejection, rerun only the source-version job.
 
 Run `python .github/scripts/test_update_source_version.py` for isolated Git-history tests, including stale jobs, prereleases, branch reachability, and TOC preservation. Run `python .github/scripts/update_source_version.py --tag TAG` to update an eligible local fallback without committing or pushing.
+
+## Discord and community integrations
+
+Release announcements use news channel `1164433316976537620`, the shared Repooc Reforged banner, Split ActionBars download links, and addon support channel `1266235308471488523`. The bot needs permission to view the news channel, send messages, embed links, and publish its messages there.
+
+The sender includes generated release notes, truncates long notes with a full-release link, and disables mentions. After posting, it crossposts the message to following channels. Set repository variable `DISCORD_RELEASE_FORMAT` to `embed` (default) or `v2` for Components V2. Both formats use the same release information. Changing the variable affects future announcements.
+
+`ANNOUNCER_BOT_TOKEN` enables release announcements. `DISCORD_COMMITS_WEBHOOK` enables development notifications after successful packaging and artifact upload. Missing secrets skip those optional steps. Development notifications retain all commit details, including internal commits; the changelog filter only affects player-facing notes.
+
+`DEPLOY_REPOOC_ORG` enables the community website refresh. A missing hook skips the step, and a failed refresh is reported without blocking the announcement.
+
+Run `python .github/scripts/test_announce_release.py` for payload and mocked send/crosspost tests. For an optional local payload preview, set `GITHUB_REF_NAME` and `GITHUB_REPOSITORY`, then run `python .github/scripts/announce_release.py --dry-run --format embed` or `--format v2`. Notes default to `.release/CHANGELOG.md`; `--changelog PATH` overrides this. Dry runs make no network requests.
+
+Live crossposting, including Components V2, still needs an end-to-end check. If posting succeeds but crossposting fails, the sender reports the message ID and records it in the step outputs. Publish it manually or run the sender with `--message-id MESSAGE_ID`, the bot token, and news-channel environment variables to retry only crossposting. There is no automatic resend or format fallback because the original post may already exist. Rerunning the entire release job can post again.
