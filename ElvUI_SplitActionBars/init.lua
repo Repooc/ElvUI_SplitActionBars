@@ -7,18 +7,15 @@ local SAB = {
 	Title = C_AddOns.GetAddOnMetadata(AddOnName, 'Title')
 }
 
--- Set Profile Defaults
-for i = 1, 10 do
-	P.actionbar['bar'..i].splitToggle = false
-	P.actionbar['bar'..i].splitStart = 7
-	P.actionbar['bar'..i].splitSpacing = 2
-end
-
-if E.Retail then
-	for i = 13, 15 do
-		P.actionbar['bar'..i].splitToggle = false
-		P.actionbar['bar'..i].splitStart = 7
-		P.actionbar['bar'..i].splitSpacing = 2
+-- Use ElvUI's player bar definitions for both defaults and options on every client.
+local supportedBars = {}
+for barName in next, AB.barDefaults do
+	local defaults = P.actionbar[barName]
+	if defaults then
+		supportedBars[barName] = true
+		defaults.splitToggle = false
+		defaults.splitStart = 7
+		defaults.splitSpacing = 2
 	end
 end
 
@@ -31,15 +28,11 @@ local function GetOptions()
 	splitButtonsGroup.args.splitStart = ACH:Range(L["Split Start"], L["Split bar from this button."], 1, { min = 2, max = _G.NUM_ACTIONBAR_BUTTONS, step = 1 }, nil, nil, nil, nil, function(info) return not E.db.actionbar[info[#info-3]].splitToggle end)
 	splitButtonsGroup.args.splitSpacing = ACH:Range(L["Split Spacing"], L["Split bar with this spacing."], 2, { min = -3, max = 512, step = 1 }, nil, nil, nil, nil, function(info) return not E.db.actionbar[info[#info-3]].splitToggle end)
 
-	local bar
-	for i = 1, 10 do
-		bar = E.Options.args.actionbar.args.playerBars.args['bar'..i]
-		bar.args.barGroup.args.splitButtonsGroup = CopyTable(splitButtonsGroup)
-	end
-
-	for i = 13, 15 do
-		bar = E.Options.args.actionbar.args.playerBars.args['bar'..i]
-		bar.args.barGroup.args.splitButtonsGroup = CopyTable(splitButtonsGroup)
+	for barName in next, supportedBars do
+		local bar = E.Options.args.actionbar.args.playerBars.args[barName]
+		if bar and bar.args and bar.args.barGroup then
+			bar.args.barGroup.args.splitButtonsGroup = CopyTable(splitButtonsGroup)
+		end
 	end
 end
 
