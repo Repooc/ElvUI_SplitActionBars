@@ -12,6 +12,8 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-22.04
+    outputs:
+      published: ${{ steps.package.outcome == 'success' }}
     env:
       CF_API_KEY: ${{ secrets.CF_API_KEY }}
       CF_URL: https://www.curseforge.com/wow/addons/elvui-split-actionbars
@@ -30,12 +32,17 @@ jobs:
           fetch-depth: 0
       - name: Check changelog generator
         run: python3 .github/scripts/test_changelog.py
+      - name: Check source version updater
+        run: python3 .github/scripts/test_update_source_version.py
       - name: Generate release notes
         run: python3 .github/scripts/changelog.py
       - name: Setup Environment
         run: echo "RELEASE_VERSION=${GITHUB_REF#refs/*/}" >> $GITHUB_ENV
-      - name: Release Job
+      - name: Package and publish
+        id: package
         uses: BigWigsMods/packager@master
+        with:
+          args: -n "{package-name}-{project-version}:{package-name}-{project-version}"
       - name: Save packages and changelog
         uses: actions/upload-artifact@v4
         with:
@@ -68,3 +75,30 @@ jobs:
             You can get help for the addon in the [${{env.RR_ADDON_CHANNEL_NAME}}](<${{env.RR_ADDON_CHANNEL_URL}}>) support channel!
       - name: Print message id
         run: echo "Message id = ${{ steps.publish-to-discord.outputs.message-id }}"
+
+  source-version:
+    needs: release
+    if: ${{ always() && needs.release.outputs.published == 'true' }}
+    runs-on: ubuntu-22.04
+    concurrency:
+      group: source-version-${{ github.repository }}
+      cancel-in-progress: false
+    env:
+      RELEASE_TAG: ${{ github.ref_name }}
+    steps:
+      - name: Checkout current main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Update unpackaged source version
+        run: |
+          python3 .github/scripts/update_source_version.py --tag "$RELEASE_TAG"
+          if git diff --quiet -- ElvUI_SplitActionBars/ElvUI_SplitActionBars.toc; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ElvUI_SplitActionBars/ElvUI_SplitActionBars.toc
+          git commit -m "chore(internal): update source fallback to $RELEASE_TAG"
+          git push origin HEAD:main

@@ -4,6 +4,17 @@ local AB = E.ActionBars
 local AddOnName, SAB = ...
 SAB.Title = C_AddOns.GetAddOnMetadata(AddOnName, 'Title')
 
+local function GetVersion()
+	local version = C_AddOns.GetAddOnMetadata(AddOnName, 'Version') or ''
+	if version == '' or string.find(version, 'project%-version') then
+		local previousVersion = C_AddOns.GetAddOnMetadata(AddOnName, 'X-PreviousVersion') or '0.0.0'
+		return previousVersion..'-git'
+	end
+
+	return (string.gsub(version, '^v(%d)', '%1'))
+end
+SAB.Version = GetVersion()
+
 -- Use ElvUI's player bar definitions for both defaults and options on every client.
 SAB.SupportedBars = {}
 for barName in next, AB.barDefaults do
@@ -71,7 +82,7 @@ local function Initialize()
 	-- Correct backdrop width before ElvUI copies its dimensions to the bar/mover.
 	hooksecurefunc(AB, 'HandleBackdropMultiplier', HandleBackdropMultiplier)
 
-	E.Libs.EP:RegisterPlugin(AddOnName, SAB.GetOptions)
+	E.Libs.EP:RegisterPlugin(AddOnName, SAB.GetOptions, nil, SAB.Version)
 	LibStub('RepoocReforged-1.0'):LoadMainCategory()
 end
 hooksecurefunc(E, 'LoadAPI', Initialize)
