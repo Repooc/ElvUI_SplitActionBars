@@ -43,59 +43,17 @@ local function GetOptions()
 	end
 end
 
-local function HandleButton(_, bar, button, index, lastButton, lastColumnButton)
+local function HandleButton(_, bar, button, index)
 	local db = bar.db
-	if not db.splitToggle then return end
+	if not db.splitToggle or index ~= db.splitStart or index == 1 then return end
 
-	local numButtons = db.buttons
-	local buttonsPerRow = db.buttonsPerRow
-
-	if bar.LastButton then
-		if numButtons > bar.LastButton then numButtons = bar.LastButton end
-		if buttonsPerRow > bar.LastButton then buttonsPerRow = bar.LastButton end
+	-- Keep ElvUI's anchor and change only the gap before the split button.
+	local point = button:GetPoint()
+	if point == 'LEFT' or point == 'RIGHT' then
+		button:PointXY(point == 'LEFT' and db.splitSpacing or -db.splitSpacing)
+	elseif point == 'TOP' or point == 'BOTTOM' then
+		button:PointXY(nil, point == 'BOTTOM' and db.splitSpacing or -db.splitSpacing)
 	end
-
-	if numButtons < buttonsPerRow then buttonsPerRow = numButtons end
-
-	-- Split Bars Modification
-	local buttonSpacing = db.buttonSpacing
-	if db.splitToggle and index == db.splitStart then
-		buttonSpacing = db.splitSpacing
-	end
-
-	local _, _, anchorUp, anchorLeft = AB:GetGrowth(db.point)
-	local point, relativeFrame, relativePoint, x, y
-	if index == 1 then
-		local firstButtonSpacing = db.backdrop and (E.Border + db.backdropSpacing) or E.Spacing
-		if db.point == 'BOTTOMLEFT' then
-			x, y = firstButtonSpacing, firstButtonSpacing
-		elseif db.point == 'TOPRIGHT' then
-			x, y = -firstButtonSpacing, -firstButtonSpacing
-		elseif db.point == 'TOPLEFT' then
-			x, y = firstButtonSpacing, -firstButtonSpacing
-		else
-			x, y = -firstButtonSpacing, firstButtonSpacing
-		end
-
-		point, relativeFrame, relativePoint = db.point, bar, db.point
-	elseif (index - 1) % buttonsPerRow == 0 then
-		-- Modified Original Line
-		point, relativeFrame, relativePoint, x, y = 'TOP', lastColumnButton, 'BOTTOM', 0, -buttonSpacing
-		if anchorUp then
-			-- Modified Original Line
-			point, relativePoint, y = 'BOTTOM', 'TOP', buttonSpacing
-		end
-	else
-		-- Modified Original Line
-		point, relativeFrame, relativePoint, x, y = 'LEFT', lastButton, 'RIGHT', buttonSpacing, 0
-		if anchorLeft then
-			-- Modified Original Line
-			point, relativePoint, x = 'RIGHT', 'LEFT', -buttonSpacing
-		end
-	end
-
-	button:ClearAllPoints()
-	button:Point(point, relativeFrame, relativePoint, x, y)
 end
 
 local function Initialize()
