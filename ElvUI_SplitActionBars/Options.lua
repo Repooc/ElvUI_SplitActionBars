@@ -23,7 +23,12 @@ local function CreateBarOptions(barName, title)
 		local db = E.db.actionbar[barName]
 		return not db.splitToggle or db.splitStart <= db.buttons
 	end
-	splitButtonsGroup.args.reset = ACH:Execute(L["Reset Split Settings"], L["Restore this bar's split toggle, split button, and spacing to their defaults."], 4, function()
+	splitButtonsGroup.args.splitHalf = ACH:Execute(L["Split in Half"], L["Split the displayed buttons into two sections. With an odd button count, the second section gets the extra button."], 4, function()
+		local db = E.db.actionbar[barName]
+		db.splitStart = math.floor(db.buttons / 2) + 1
+		AB:UpdateButtonSettings(barName)
+	end, nil, nil, 160, nil, nil, function() return SplitDisabled() or E.db.actionbar[barName].buttons < 2 end)
+	splitButtonsGroup.args.reset = ACH:Execute(L["Reset Split Settings"], L["Restore this bar's split toggle, split button, and spacing to their defaults."], 5, function()
 		local db, defaults = E.db.actionbar[barName], P.actionbar[barName]
 		db.splitToggle = defaults.splitToggle
 		db.splitStart = defaults.splitStart

@@ -7,6 +7,7 @@ Split ActionBars works with ElvUI's numbered player action bars and keeps ElvUI'
 ## Features
 
 - Choose the button that starts the second section of each bar.
+- Place the split halfway through the displayed buttons with one click.
 - Adjust the gap independently of normal button spacing.
 - Use zero spacing for no gap or negative spacing to overlap buttons.
 - Split horizontal, vertical, and multi-row layouts using ElvUI's growth direction.
@@ -22,7 +23,7 @@ Requires ElvUI 16.04 or later for your WoW client. Designed for Retail and Class
 3. Enable the split and choose **Split Before Button**.
 4. Adjust **Split Spacing** to set the gap before that button.
 
-The same controls are available under **ActionBars > Player Bars > a bar > Split ActionBars**. Use **Reset Split Settings** to restore that bar's split defaults. Setup information and support links are available under **Repooc Reforged Plugins > Split ActionBars > Help**.
+The same controls are available under **ActionBars > Player Bars > a bar > Split ActionBars**. Use **Split in Half** to choose the midpoint for the current button count; odd counts put the extra button in the second section. Use **Reset Split Settings** to restore that bar's split defaults. Setup information and support links are available under **Repooc Reforged Plugins > Split ActionBars > Help**.
 
 Split Spacing replaces normal button spacing at the selected button. At the start of a row, the gap is vertical; elsewhere, it is horizontal. If you reduce the bar's button count below the split button, the setting is kept for when that button is displayed again.
 
