@@ -28,6 +28,6 @@ Split Spacing replaces normal button spacing at the selected button. At the star
 
 ## Download and support
 
-[Wago AddOns](https://addons.wago.io/addons/split-actionbars-elvui-plugin) | [CurseForge](https://www.curseforge.com/wow/addons/elvui-split-actionbars) | [Discord](https://repoocreforged.dev/discord)
+[Wago AddOns](https://addons.wago.io/addons/split-actionbars-elvui-plugin) | [CurseForge](https://www.curseforge.com/wow/addons/split-actionbars-elvui-plugin) | [Discord](https://repoocreforged.dev/discord)
 
 Credit to dlecina for the original idea and some of the logic.

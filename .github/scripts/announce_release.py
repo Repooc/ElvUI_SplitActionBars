@@ -14,7 +14,7 @@ from urllib.request import Request, urlopen
 API = "https://discord.com/api/v10"
 BANNER = "https://repository-images.githubusercontent.com/482364703/3140862c-8faf-45cd-bd5f-7f62968dbd23"
 ADDON_PAGES = (
-    ("CurseForge", "https://www.curseforge.com/wow/addons/elvui-split-actionbars"),
+    ("CurseForge", "https://www.curseforge.com/wow/addons/split-actionbars-elvui-plugin"),
     ("Wago", "https://addons.wago.io/addons/split-actionbars-elvui-plugin"),
 )
 COMMUNITY = (

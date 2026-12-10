@@ -168,7 +168,7 @@ class AnnouncementTests(unittest.TestCase):
 
     def test_addon_links_use_split_actionbars_project(self):
         self.assertEqual(dict(announce.ADDON_PAGES), {
-            "CurseForge": "https://www.curseforge.com/wow/addons/elvui-split-actionbars",
+            "CurseForge": "https://www.curseforge.com/wow/addons/split-actionbars-elvui-plugin",
             "Wago": "https://addons.wago.io/addons/split-actionbars-elvui-plugin",
         })
         self.assertEqual(dict(announce.COMMUNITY)["Addon Support"],

@@ -68,7 +68,7 @@ function SAB.GetOptions()
 	help.args.support = support
 	support.inline = true
 	support.args.wago = ACH:Execute(L["Wago Page"], nil, 1, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://addons.wago.io/addons/split-actionbars-elvui-plugin') end, nil, nil, 140)
-	support.args.curse = ACH:Execute(L["Curseforge Page"], nil, 2, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://www.curseforge.com/wow/addons/elvui-split-actionbars') end, nil, nil, 140)
+	support.args.curse = ACH:Execute(L["Curseforge Page"], nil, 2, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://www.curseforge.com/wow/addons/split-actionbars-elvui-plugin') end, nil, nil, 140)
 	support.args.git = ACH:Execute(L["Ticket Tracker"], nil, 3, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://github.com/Repooc/ElvUI_SplitActionBars/issues') end, nil, nil, 140)
 	support.args.discord = ACH:Execute(L["Discord"], nil, 4, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://repoocreforged.dev/discord') end, nil, nil, 140)
 
