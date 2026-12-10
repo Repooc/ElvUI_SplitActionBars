@@ -15,7 +15,7 @@ Split ActionBars works with ElvUI's numbered player action bars and keeps ElvUI'
 
 ## Setup
 
-Requires ElvUI for your WoW client. Designed for Retail and Classic clients supported by ElvUI, including Wrath (Titan Reforged).
+Requires ElvUI 16.04 or later for your WoW client. Designed for Retail and Classic clients supported by ElvUI, including Wrath (Titan Reforged).
 
 1. Open ElvUI settings with `/ec` and go to **Repooc Reforged Plugins > Split ActionBars > Player Bars**.
 2. Select the bar you want to split.

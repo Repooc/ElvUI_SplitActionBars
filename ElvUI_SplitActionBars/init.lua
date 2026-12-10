@@ -1,8 +1,9 @@
-local E, _, _, P = unpack(ElvUI)
+local E, L, _, P = unpack(ElvUI)
 local AB = E.ActionBars
 
 local AddOnName, SAB = ...
 SAB.Title = C_AddOns.GetAddOnMetadata(AddOnName, 'Title')
+SAB.RequiredVersion = 16.04
 
 local function GetVersion()
 	local version = C_AddOns.GetAddOnMetadata(AddOnName, 'Version') or ''
@@ -14,6 +15,11 @@ local function GetVersion()
 	return (string.gsub(version, '^v(%d)', '%1'))
 end
 SAB.Version = GetVersion()
+
+if (E.version or 0) < SAB.RequiredVersion then
+	E:Print(string.format(L["Split ActionBars requires ElvUI %s or later. Update ElvUI, then reload your UI."], SAB.RequiredVersion))
+	return
+end
 
 -- Use ElvUI's player bar definitions for both defaults and options on every client.
 SAB.SupportedBars = {}
