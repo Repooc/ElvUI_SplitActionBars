@@ -9,13 +9,17 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   release:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     outputs:
       published: ${{ steps.package.outcome == 'success' }}
     env:
-      CF_API_KEY: ${{ secrets.CF_API_KEY }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CF_API_KEY }}
       WAGO_API_TOKEN: ${{ secrets.WAGO_API_TOKEN }}
       GH_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       DEPLOY_REPOOC_ORG: ${{ secrets.DEPLOY_REPOOC_ORG }}
@@ -24,8 +28,8 @@ jobs:
       # Repository variable: embed (default) or v2. Applies to future announcements.
       DISCORD_RELEASE_FORMAT: ${{ vars.DISCORD_RELEASE_FORMAT || 'embed' }}
     steps:
-      - name: Clone Project
-        uses: actions/checkout@v4
+      - name: Checkout full history
+        uses: actions/checkout@v6
         with:
           fetch-depth: 0
       - name: Check changelog generator
@@ -62,7 +66,7 @@ jobs:
   source-version:
     needs: release
     if: ${{ always() && needs.release.outputs.published == 'true' }}
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     concurrency:
       group: source-version-${{ github.repository }}
       cancel-in-progress: false
@@ -70,7 +74,7 @@ jobs:
       RELEASE_TAG: ${{ github.ref_name }}
     steps:
       - name: Checkout current main
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
         with:
           ref: main
           fetch-depth: 0

@@ -49,3 +49,17 @@ The sender includes generated release notes, truncates long notes with a full-re
 Run `python .github/scripts/test_announce_release.py` for payload and mocked send/crosspost tests. For an optional local payload preview, set `GITHUB_REF_NAME` and `GITHUB_REPOSITORY`, then run `python .github/scripts/announce_release.py --dry-run --format embed` or `--format v2`. Notes default to `.release/CHANGELOG.md`; `--changelog PATH` overrides this. Dry runs make no network requests.
 
 Live crossposting, including Components V2, still needs an end-to-end check. If posting succeeds but crossposting fails, the sender reports the message ID and records it in the step outputs. Publish it manually or run the sender with `--message-id MESSAGE_ID`, the bot token, and news-channel environment variables to retry only crossposting. There is no automatic resend or format fallback because the original post may already exist. Rerunning the entire release job can post again.
+
+## Workflow configuration
+
+Both workflows use Ubuntu 24.04 and Checkout v6, matching FunStuff. A newer development push cancels an older run for the same branch. Release runs for the same tag are serialized without cancelling an active release. Source-fallback updates also retain their separate serialized job.
+
+Configure repository secrets as follows:
+
+- `CF_API_TOKEN`: CurseForge upload token. Existing `CF_API_KEY` is accepted as a fallback.
+- `WAGO_API_TOKEN`: Wago upload token.
+- `ANNOUNCER_BOT_TOKEN`: optional release announcement bot token.
+- `DISCORD_COMMITS_WEBHOOK`: optional development notification webhook.
+- `DEPLOY_REPOOC_ORG`: optional community website refresh hook.
+
+Actions supplies `GITHUB_TOKEN`; the release job passes it as `GH_API_TOKEN` for GitHub publishing. Development builds use read-only repository permissions. The TOC retains CurseForge project `547225` and Wago project `WYK9eVKL`.
