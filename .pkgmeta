@@ -1,8 +1,5 @@
 package-as: ElvUI_SplitActionBars
 enable-nolib-creation: no
-externals:
-  ElvUI_SplitActionBars/Libs/RepoocReforged-1.0:
-    url: https://github.com/Repooc/RepoocReforged-1.0
 manual-changelog:
     filename: .release/CHANGELOG.md
     markup-type: markdown
@@ -13,7 +10,6 @@ enable-toc-creation: yes
 ignore:
   - .github
   - .gitignore
-  - .gitmodules
   - .vscode
   - README.md
   - CHANGELOG.md

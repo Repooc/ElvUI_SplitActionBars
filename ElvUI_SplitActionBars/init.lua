@@ -89,6 +89,5 @@ local function Initialize()
 	hooksecurefunc(AB, 'HandleBackdropMultiplier', HandleBackdropMultiplier)
 
 	E.Libs.EP:RegisterPlugin(AddOnName, SAB.GetOptions, nil, SAB.Version)
-	LibStub('RepoocReforged-1.0'):LoadMainCategory()
 end
 hooksecurefunc(E, 'LoadAPI', Initialize)

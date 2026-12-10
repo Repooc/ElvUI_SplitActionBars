@@ -10,6 +10,5 @@
 ## X-Wago-ID: WYK9eVKL
 ## IconTexture: Interface\AddOns\ElvUI_SplitActionBars\Logo
 
-Libs\Load_Libs.xml
 init.lua
 Options.lua
