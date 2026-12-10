@@ -1,4 +1,4 @@
-# Split ActionBars (ElvUI Plugin)
+# Split ActionBars *(ElvUI Plugin)*
 
 Add a custom gap to your ElvUI action bars. Choose the button where the split begins and adjust the spacing to leave room for trackers, class resources, or other UI elements.
 
