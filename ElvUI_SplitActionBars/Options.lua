@@ -82,7 +82,7 @@ end
 function SAB.GetOptions()
 	local rrp = GetMainCategory()
 	local title = gsub(SAB.Title, "^.-|r%s", "")
-	local options = ACH:Group(title, nil, 7, 'tab')
+	local options = ACH:Group(title, nil, 6, 'tab')
 	rrp.args.sab = options
 	options.args.version = ACH:Header(title..' — |cff99ff33'..SAB.Version..'|r', 0)
 	options.args.actionBarsDisabled = ACH:Description(L["Enable ElvUI's action bars and reload your UI to use split controls. Help and download links remain available."], 1, 'medium', nil, nil, nil, nil, 'full', function() return AB.Initialized end)
