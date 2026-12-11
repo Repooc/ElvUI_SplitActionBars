@@ -17,7 +17,7 @@ local function CreateBarOptions(barName, title)
 	end)
 	splitButtonsGroup.args.splitToggle = ACH:Toggle(L["Enable"], L["Use a custom gap before the selected button."], 0)
 	splitButtonsGroup.args.splitStart = ACH:Range(L["Split Before Button"], L["The button that starts the second section. At the start of a row, the gap is vertical; otherwise, it is horizontal."], 1, { min = 2, max = _G.NUM_ACTIONBAR_BUTTONS, step = 1 }, nil, nil, nil, SplitDisabled)
-	splitButtonsGroup.args.splitSpacing = ACH:Range(L["Split Spacing"], L["Replaces the normal button spacing at the split. Set 0 for no gap or use a negative value to overlap buttons."], 2, { min = -3, max = 512, step = 1 }, nil, nil, nil, SplitDisabled)
+	splitButtonsGroup.args.splitSpacing = ACH:Range(L["Split Spacing"], L["Replaces the normal button spacing at the split. Set to 0 for no gap or use a negative value to overlap buttons."], 2, { min = -3, max = 512, step = 1 }, nil, nil, nil, SplitDisabled)
 	splitButtonsGroup.args.splitNotice = ACH:Description(L["The selected split button is not displayed. Increase the bar's button count or choose an earlier split button."], 3)
 	splitButtonsGroup.args.splitNotice.hidden = function()
 		local db = E.db.actionbar[barName]
@@ -28,7 +28,7 @@ local function CreateBarOptions(barName, title)
 		db.splitStart = math.floor(db.buttons / 2) + 1
 		AB:UpdateButtonSettings(barName)
 	end, nil, nil, 160, nil, nil, function() return SplitDisabled() or E.db.actionbar[barName].buttons < 2 end)
-	splitButtonsGroup.args.reset = ACH:Execute(L["Reset Split Settings"], L["Restore this bar's split toggle, split button, and spacing to their defaults."], 5, function()
+	splitButtonsGroup.args.reset = ACH:Execute(L["Reset Split Settings"], L["Restore this bar's split settings to their defaults."], 5, function()
 		local db, defaults = E.db.actionbar[barName], P.actionbar[barName]
 		db.splitToggle = defaults.splitToggle
 		db.splitStart = defaults.splitStart
@@ -42,7 +42,7 @@ end
 local function GetMainCategory()
 	local rrp = E.Options.args.rrp
 	if not rrp then
-		rrp = ACH:Group('|cff00FF98Repooc Reforged|r |cffA330C9Plugins|r', nil, 6)
+		rrp = ACH:Group('|cff00FF98Repooc Reforged|r |cffA330C9'..L["Plugins"]..'|r', nil, 6)
 		E.Options.args.rrp = rrp
 	end
 
@@ -53,8 +53,8 @@ local function GetMainCategory()
 		help.args.support = ACH:Group(L["Support"], nil, 1)
 		help.args.support.inline = true
 		local links = {
-			{ 'curse', L["AddOns on Curseforge"], 'https://legacy.curseforge.com/members/repooc/projects' },
-			{ 'wago', L["AddOns on Wago"], 'https://addons.wago.io/user/Repooc' },
+			{ 'curse', L["Addons on CurseForge"], 'https://legacy.curseforge.com/members/repooc/projects' },
+			{ 'wago', L["Addons on Wago"], 'https://addons.wago.io/user/Repooc' },
 			{ 'discord', L["Discord"], 'https://repoocreforged.dev/discord' }
 		}
 		for index, link in ipairs(links) do
@@ -73,7 +73,7 @@ local function GetMainCategory()
 		table.sort(supporters, function(a, b) return E:StripString(a) < E:StripString(b) end)
 		help.args.supporters = ACH:Group(L["Supporters"], nil, 8)
 		help.args.supporters.inline = true
-		help.args.supporters.args.string = ACH:Description('|cff00FF98Repooc Reforged|r |cffA330C9Community|r|n'..table.concat(supporters, '|n'), 1, 'medium')
+		help.args.supporters.args.string = ACH:Description('|cff00FF98Repooc Reforged|r |cffA330C9'..L["Community"]..'|r|n'..table.concat(supporters, '|n'), 1, 'medium')
 	end
 
 	return rrp
@@ -106,14 +106,14 @@ function SAB.GetOptions()
 	local help = ACH:Group(L["Help"], nil, 99)
 	options.args.help = help
 	help.args.setup = ACH:Description(L["Choose a numbered bar under Player Bars to configure its split. These controls are also available under ActionBars > Player Bars > a bar > Split ActionBars."], 1, 'medium')
-	help.args.spacing = ACH:Description(L["Split Before Button selects the first button after the gap. Split Spacing replaces normal button spacing at that button. At the start of a row the gap is vertical; elsewhere it is horizontal. Zero removes the gap, and negative spacing overlaps buttons."], 2, 'medium')
+	help.args.spacing = ACH:Description(L["Split Before Button selects the first button after the gap. Split Spacing replaces normal button spacing at that button. At the start of a row, the gap is vertical; elsewhere, it is horizontal. Zero removes the gap, and negative spacing overlaps buttons."], 2, 'medium')
 	help.args.profiles = ACH:Description(L["Split settings are saved with your ElvUI profile. If the selected button is outside the displayed button count, the setting is kept until that button is displayed again. Reset Split Settings restores only the selected bar's split defaults."], 3, 'medium')
 
 	local support = ACH:Group(L["Support"], nil, 4)
 	help.args.support = support
 	support.inline = true
 	support.args.wago = ACH:Execute(L["Wago Page"], nil, 1, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://addons.wago.io/addons/split-actionbars-elvui-plugin') end, nil, nil, 140)
-	support.args.curse = ACH:Execute(L["Curseforge Page"], nil, 2, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://www.curseforge.com/wow/addons/split-actionbars-elvui-plugin') end, nil, nil, 140)
+	support.args.curse = ACH:Execute(L["CurseForge Page"], nil, 2, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://www.curseforge.com/wow/addons/split-actionbars-elvui-plugin') end, nil, nil, 140)
 	support.args.git = ACH:Execute(L["Ticket Tracker"], nil, 3, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://github.com/Repooc/ElvUI_SplitActionBars/issues') end, nil, nil, 140)
 	support.args.discord = ACH:Execute(L["Discord"], nil, 4, function() E:StaticPopup_Show('ELVUI_EDITBOX', nil, nil, 'https://repoocreforged.dev/discord') end, nil, nil, 140)
 

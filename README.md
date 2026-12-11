@@ -27,6 +27,12 @@ The same controls are available under **ActionBars > Player Bars > a bar > Split
 
 Split Spacing replaces normal button spacing at the selected button. At the start of a row, the gap is vertical; elsewhere, it is horizontal. If you reduce the bar's button count below the split button, the setting is kept for when that button is displayed again.
 
+## Translations
+
+Each language file in `ElvUI_SplitActionBars/Locales` lists every plugin-specific string. Replace `true` with a quoted translation, leaving the English key unchanged. Untranslated entries display their English key. Keep the `%s` placeholder in the ElvUI version requirement message.
+
+English (`enUS`) also provides the fallback for `enGB`. Shared labels such as Enable, Help, and Player Bars use ElvUI's translations and are listed as comments for reference.
+
 ## Download and support
 
 [Wago AddOns](https://addons.wago.io/addons/split-actionbars-elvui-plugin) | [CurseForge](https://www.curseforge.com/wow/addons/split-actionbars-elvui-plugin) | [Discord](https://repoocreforged.dev/discord)
